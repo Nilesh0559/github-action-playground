@@ -4,7 +4,18 @@ on:
     workflow_dispatch:
 
 jobs:
-    say-hello:
+    say-hello-bash:
         runs-on: ubuntu-latest
         steps:
-            - run: echo "Hello World"
+            - run: echo "Hello World from Bash"
+    say-hello-python:
+        runs-on: ubuntu-latest
+        steps:
+            - run: print("Hello World from Python")
+              shell: python
+    say-hello-action:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/hello-world-javascript-action@d8e2f77a33b1833fa8220dd19cbb11009ad81e86
+              with:
+                who-to-greet: "World from Action"
